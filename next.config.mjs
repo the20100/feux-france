@@ -15,6 +15,14 @@ const nextConfig = {
   // démarrage sur `Cannot find module '../../../lib/metadata/get-metadata-route'`.
   // Le `.dockerignore` exclut déjà `data/` du contexte de build, là où ça compte.
   serverExternalPackages: ["better-sqlite3"],
+  // Panneau « Humidity » : page statique autonome (MapLibre + JSON) servie depuis
+  // public/humidite. Next ne sert pas d'index de dossier, d'où la réécriture.
+  async rewrites() {
+    return [
+      { source: "/humidite", destination: "/humidite/index.html" },
+      { source: "/humidite/", destination: "/humidite/index.html" },
+    ];
+  },
   async headers() {
     return [
       {
